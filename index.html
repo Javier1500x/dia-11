@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>12 Razones por las que Te Amo - Recibo de Amor</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts para replicar exactamente la tipografía del diseño -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Tone.js para efectos de sonido sutiles de papel/impresora al arrastrar -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <style>
+        :root {
+            --bg-crimson: #9b111e;
+            --bg-dark-red: #680710;
+            --gold-light: #f9e29c;
+            --gold-main: #e5b95c;
+            --gold-dark: #b8862d;
+            --receipt-pink: #ffdbe6;
+            --receipt-ink: #8a0e1d;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-crimson);
+            /* Textura aterciopelada roja inspirada en la imagen */
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(220, 38, 38, 0.35) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(127, 29, 29, 0.6) 0%, transparent 60%),
+                repeating-radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.04) 0, rgba(0, 0, 0, 0.04) 2px, transparent 2px, transparent 6px),
+                linear-gradient(160deg, #a61422 0%, #7c0a15 50%, #5c050d 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Space Mono', monospace;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Fuentes personalizadas */
+        .font-editorial {
+            font-family: 'Playfair Display', serif;
+        }
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+        .font-mono-receipt {
+            font-family: 'Courier Prime', 'Space Mono', monospace;
+        }
+
+        /* Efecto de texto dorado metálico */
+        .gold-text {
+            background: linear-gradient(180deg, #fff3c4 0%, #e8be63 50%, #c49234 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px 2px 3px rgba(0, 0, 0, 0.45));
+        }
+
+        .gold-border {
+            border: 1.5px solid #e8be63;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3), inset 0 0 4px rgba(249, 226, 156, 0.3);
+        }
+
+        /* Relicario de corazón plateado 3D */
+        .locket-container {
+            filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.5));
+            transition: transform 0.3s ease;
+        }
+        .locket-container:hover {
+            transform: scale(1.03) rotate(-1deg);
+        }
+
+        /* Ranura metálica de la impresora de recibos */
+        .printer-slot-casing {
+            background: linear-gradient(180deg, #f3f4f6 0%, #d1d5db 25%, #9ca3af 50%, #e5e7eb 80%, #9ca3af 100%);
+            border-radius: 14px;
+            box-shadow: 
+                0 12px 24px rgba(0, 0, 0, 0.55),
+                0 2px 4px rgba(255, 255, 255, 0.6) inset,
+                0 -3px 6px rgba(0, 0, 0, 0.4) inset;
+            border: 1px solid #d1d5db;
+            position: relative;
+            z-index: 30;
+        }
+
+        .printer-slot-hole {
+            background: linear-gradient(180deg, #111827 0%, #374151 100%);
+            border-radius: 9999px;
+            box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.9), 0 1px 1px rgba(255, 255, 255, 0.7);
+        }
+
+        /* Contenedor que recorta el recibo para que parezca salir de la ranura */
+        .receipt-viewport {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            margin-top: -18px; /* Entra justo dentro de la ranura */
+            padding-top: 18px;
+            z-index: 20;
+            transition: height .58s cubic-bezier(.22,1,.36,1);}
+
+        /* Papel del recibo */
+        .receipt-paper {
+            background-color: #ffdbe6 !important;
+            background-image: 
+                radial-gradient(rgba(138, 14, 29, 0.04) 1px, transparent 0),
+                linear-gradient(180deg, rgba(0,0,0,0.14) 0%, rgba(0,0,0,0) 26px);
+            background-size: 16px 16px, 100% 100%;
+            color: var(--receipt-ink);
+            width: 90%;
+            max-width: 390px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+            position: relative;
+            z-index: 25;
+            opacity: 1 !important;
+            cursor: grab;
+            touch-action: none; /* El gesto se usa para avanzar el rollo */
+            transition: transform .72s cubic-bezier(.22,1,.36,1);
+            will-change: transform;
+            scroll-margin-block: 18vh;
+            padding-bottom: 24px;
+        }
+
+        /* Perforación que une cada tramo del mismo rollo continuo */
+        .receipt-perforation {
+            position: relative;
+            height: 24px;
+            margin: 18px -16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        @media (min-width: 640px) {
+            .receipt-perforation {
+                margin: 18px -20px;
+            }
+        }
+        .receipt-perforation::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            border-top: 2px dashed rgba(138, 14, 29, 0.45);
+        }
+        /* Muescas semicirculares en los bordes izquierdo y derecho donde se unen los recibos */
+        .receipt-perforation::after {
+            content: "";
+            position: absolute;
+            left: -8px;
+            right: -8px;
+            height: 16px;
+            background:
+                radial-gradient(circle at 8px 50%, #7c0a15 7px, transparent 7.5px),
+                radial-gradient(circle at calc(100% - 8px) 50%, #7c0a15 7px, transparent 7.5px);
+        }
+
+        .receipt-paper:active {
+            cursor: grabbing;
+        }
+
+        /* Borde inferior dentado estilo ticket/recibo */
+        .receipt-paper::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(-45deg, transparent 5px, var(--receipt-pink) 5px),
+                        linear-gradient(45deg, transparent 5px, var(--receipt-pink) 5px);
+            background-size: 14px 14px;
+            background-repeat: repeat-x;
+        }
+
+        /* Código de barras CSS */
+        .barcode {
+            height: 26px;
+            width: 82%;
+            margin: 0 auto;
+            background-image: repeating-linear-gradient(
+                to right,
+                #8a0e1d 0px, #8a0e1d 2px,
+                transparent 2px, transparent 4px,
+                #8a0e1d 4px, #8a0e1d 5px,
+                transparent 5px, transparent 8px,
+                #8a0e1d 8px, #8a0e1d 11px,
+                transparent 11px, transparent 13px,
+                #8a0e1d 13px, #8a0e1d 14px,
+                transparent 14px, transparent 17px,
+                #8a0e1d 17px, #8a0e1d 20px,
+                transparent 20px, transparent 22px
+            );
+        }
+
+        /* Divisor punteado con bolitas */
+        .dotted-beads {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 0 6px;
+        }
+        .dotted-beads span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #8a0e1d;
+            display: inline-block;
+        }
+        .dotted-beads::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-image: linear-gradient(to right, #8a0e1d 50%, transparent 50%);
+            background-size: 8px 2px;
+        }
+
+        /* Marcos de fotos Polaroid y estampilla */
+        .polaroid-frame {
+            background: #fff8fa;
+            padding: 7px 7px 22px 7px;
+            box-shadow: 0 6px 14px rgba(70, 5, 15, 0.28);
+            border: 1px solid rgba(138, 14, 29, 0.15);
+            transition: transform 0.25s ease;
+        }
+        .polaroid-frame:hover {
+            transform: scale(1.06) rotate(0deg) !important;
+            z-index: 25;
+        }
+
+        .red-frame {
+            background: #9b111e;
+            padding: 6px;
+            box-shadow: 0 6px 14px rgba(70, 5, 15, 0.35);
+            transition: transform 0.25s ease;
+        }
+        .red-frame:hover {
+            transform: scale(1.06) rotate(0deg) !important;
+            z-index: 25;
+        }
+
+        /* Borde tipo estampilla postal */
+        .stamp-frame {
+            background: #f3c65f;
+            padding: 7px;
+            box-shadow: 0 6px 14px rgba(70, 5, 15, 0.3);
+            background-image: radial-gradient(circle at 0 50%, transparent 3px, #f3c65f 3.5px),
+                              radial-gradient(circle at 100% 50%, transparent 3px, #f3c65f 3.5px),
+                              radial-gradient(circle at 50% 0, transparent 3px, #f3c65f 3.5px),
+                              radial-gradient(circle at 50% 100%, transparent 3px, #f3c65f 3.5px);
+            background-size: 12px 12px;
+            transition: transform 0.25s ease;
+        }
+        .stamp-frame:hover {
+            transform: scale(1.06) rotate(0deg) !important;
+            z-index: 25;
+        }
+
+        /* Corazones de caramelo (Sweethearts) flotantes */
+        .candy-heart {
+            filter: drop-shadow(0 5px 8px rgba(75, 5, 15, 0.35));
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .candy-heart:hover {
+            transform: scale(1.15) rotate(8deg);
+        }
+
+        /* Destellos dorados animados */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.4; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.15); }
+        }
+        .sparkle {
+            animation: twinkle 2.4s infinite ease-in-out;
+        }
+        .sparkle-delay {
+            animation: twinkle 2.4s infinite ease-in-out 1.2s;
+        }
+
+        /* Indicador animado de arrastrar */
+        @keyframes bounceDown {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(5px); }
+        }
+        .drag-hint-arrow {
+            animation: bounceDown 1.4s infinite ease-in-out;
+        }
+
+        /* Decoración navideña de fondo (nieve sutil y luces cálidas) */
+        .snow-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 12px;
+            user-select: none;
+            animation: fall linear infinite;
+            text-shadow: 0 0 6px rgba(249, 226, 156, 0.8);
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.9; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0.2; }
+        }
+        .christmas-lights {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 45;
+            pointer-events: none;
+            padding: 0 8px;
+        }
+        .bulb {
+            width: 8px;
+            height: 12px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: glow 1.8s infinite alternate;
+        }
+        .bulb:nth-child(odd) {
+            background: #f9e29c;
+            box-shadow: 0 2px 10px #f9e29c;
+        }
+        .bulb:nth-child(even) {
+            background: #ff4d6d;
+            box-shadow: 0 2px 10px #ff4d6d;
+            animation-delay: 0.9s;
+        }
+        @keyframes glow {
+            from { opacity: 0.45; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1.1); }
+        }
+        .receipt-step {
+            position: relative;
+            isolation: isolate;
+            opacity: 1;
+            background-color: var(--receipt-pink);
+            background-image: radial-gradient(rgba(138, 14, 29, 0.04) 1px, transparent 0);
+            background-size: 16px 16px;
+        }
+        .receipt-step.is-printing { animation: receiptPrint .58s cubic-bezier(.16,1,.3,1) both; }
+        @keyframes receiptPrint { from { opacity: 1; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+        @media (prefers-reduced-motion: reduce) { .receipt-paper, .receipt-viewport, .receipt-step.is-printing { transition-duration: .01ms !important; animation-duration: .01ms; animation-fill-mode: both; } }
+    </style>
+</head>
+<body class="py-4 px-3 sm:py-6">
+
+    <!-- Luces navideñas sutiles en el borde superior -->
+    <div class="christmas-lights" aria-hidden="true">
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    </div>
+
+    <!-- Copos de nieve navideños flotando en el fondo rojo -->
+    <div id="snow-container" class="snow-container" aria-hidden="true"></div>
+
+    <!-- ===================================================================== -->
+    <!-- PANTALLA OBLIGATORIA INICIAL PARA DAR PLAY A LA MÚSICA (DÍA 11)       -->
+    <!-- ===================================================================== -->
+    <div id="music-gate-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#4a040a]/95 backdrop-blur-md transition-opacity duration-500">
+        <div class="w-full max-w-sm rounded-3xl border-2 border-[#e8be63] bg-gradient-to-b from-[#8a0e1d] to-[#59050e] p-6 text-center shadow-[0_20px_50px_rgba(0,0,0,0.85)] relative overflow-hidden">
+            
+            <!-- Etiqueta Calendario de Adviento Día 11 -->
+            <div class="inline-flex items-center gap-1.5 rounded-full border border-[#f9e29c]/60 bg-[#5c050d]/80 px-3.5 py-1 text-[11px] font-mono-receipt tracking-widest text-[#f9e29c] uppercase mb-3">
+                <span>🎄</span>
+                <span>Calendario de Adviento • Día 11</span>
+                <span>✨</span>
+            </div>
+
+            <h2 class="gold-text font-script text-4xl sm:text-5xl mb-1">Para Shaira</h2>
+            <p class="text-xs text-[#ffdbe6]/90 font-mono-receipt mb-4">
+                Dale play a nuestra canción para abrir tu regalo de hoy ❤️
+            </p>
+
+            <!-- GIF Navideño tierno en la portada de bienvenida -->
+            <div class="w-28 mx-auto mb-4 rounded-2xl overflow-hidden border border-[#f9e29c]/50 shadow-lg pointer-events-none">
+                <div style="width:100%;height:0;padding-bottom:100%;position:relative;">
+                    <iframe src="https://giphy.com/embed/PleihcHr0kbJVD0bNe" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe>
+                </div>
+            </div>
+
+            <!-- Reproductor de audio real visible -->
+            <div class="bg-[#ffdbe6] rounded-2xl p-3 shadow-inner border border-[#f9e29c]">
+                <p class="text-[11px] font-bold text-[#8a0e1d] mb-1.5 truncate">
+                    🎵 Cuando Me Enamoro - Enrique Iglesias & J.L. Guerra
+                </p>
+                <audio id="bg-music" controls preload="auto" class="w-full h-9">
+                    <source src="https://javier1500x.github.io/Educ-In/Cuando%20Me%20Enamoro%20-%20Enrique%20Iglesias%20Ft%20Juan%20Luis%20Guerra%20%20Letra.mp3" type="audio/mpeg">
+                    Tu navegador no soporta audio HTML5.
+                </audio>
+            </div>
+
+            <button id="btn-play-unlock" class="mt-4 w-full rounded-full bg-gradient-to-r from-[#f9e29c] via-[#e8be63] to-[#c49234] py-3 px-5 font-editorial font-bold text-sm text-[#5c050d] shadow-lg hover:scale-[1.02] active:scale-95 transition">
+                ▶ Reproducir Música y Abrir Regalo
+            </button>
+        </div>
+    </div>
+
+    <!-- Mini control flotante discreto de música en esquina superior una vez desbloqueado -->
+    <button id="floating-music-toggle" title="Pausar/Reproducir música" class="fixed bottom-3 right-3 z-40 hidden items-center gap-1.5 rounded-full border border-[#f9e29c]/60 bg-[#680710]/90 px-3 py-1.5 text-[11px] text-[#f9e29c] shadow-lg backdrop-blur-xs">
+        <span id="music-icon">🎵</span>
+        <span id="music-status-text">Sonando</span>
+    </button>
+
+    <!-- Contenedor principal centrado estilo móvil/tarjeta vertical -->
+    <main class="w-full max-w-[460px] flex flex-col items-center relative z-10">
+
+        <!-- Cabecera superior con dedicatoria y detalle navideño día 11 -->
+        <header class="w-full flex justify-between items-center text-[10px] sm:text-xs tracking-[0.12em] text-[#f9e29c]/90 font-mono-receipt uppercase px-1 mb-3 mt-2">
+            <span>🎄 DÍA 11 • PARA: <strong id="header-to" class="text-white font-normal">SHAIRA</strong></span>
+            <span>DE: <strong id="header-from" class="text-white font-normal">FELIX</strong> ❄️</span>
+        </header>
+
+        <!-- Barra de búsqueda estética e interactiva (filtra o salta a una razón) -->
+        <div class="w-full mb-4 relative z-40">
+            <div class="w-full rounded-full border border-white/40 bg-white/10 backdrop-blur-sm px-4 py-2 flex items-center justify-between shadow-inner">
+                <input 
+                    id="search-input"
+                    type="text" 
+                    placeholder="Buscar contenido relacionado" 
+                    class="bg-transparent text-white placeholder-white/80 text-xs sm:text-sm w-full focus:outline-none font-sans"
+                >
+                <div class="h-4 w-[1px] bg-white/30 mx-2.5"></div>
+                <button id="search-btn" aria-label="Buscar" class="text-white/90 hover:text-white transition">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Sección del Título Principal y Relicario de Corazón -->
+        <section class="w-full relative mb-2 pt-1">
+            <div class="flex items-start justify-between">
+                <!-- Fecha en óvalo dorado -->
+                <div class="gold-border rounded-full px-3.5 py-1 mt-1 ml-2 bg-[#7c0a15]/60 backdrop-blur-xs">
+                    <span class="gold-text font-editorial text-xs sm:text-sm font-semibold tracking-wider">15.06.25</span>
+                </div>
+
+                <!-- Relicario de corazón doble plateado con 2 fotos -->
+                <div class="locket-container relative w-[215px] sm:w-[240px] h-[125px] sm:h-[138px] -mt-3 -mr-1 z-20">
+                    <svg viewBox="0 0 320 190" class="w-full h-full overflow-visible">
+                        <defs>
+                            <!-- Degradado metálico plateado para el relicario -->
+                            <linearGradient id="silverMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ffffff"/>
+                                <stop offset="22%" stop-color="#d1d5db"/>
+                                <stop offset="48%" stop-color="#f9fafb"/>
+                                <stop offset="75%" stop-color="#6b7280"/>
+                                <stop offset="100%" stop-color="#e5e7eb"/>
+                            </linearGradient>
+                            <linearGradient id="silverInner" x1="100%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#4b5563"/>
+                                <stop offset="50%" stop-color="#e5e7eb"/>
+                                <stop offset="100%" stop-color="#374151"/>
+                            </linearGradient>
+
+                            <!-- ClipPath para corazón izquierdo -->
+                            <clipPath id="leftHeartClip">
+                                <path d="M 85,152 C 85,152 24,112 24,66 C 24,42 42,26 62,26 C 74,26 82,33 85,42 C 88,33 96,26 108,26 C 128,26 146,42 146,66 C 146,112 85,152 85,152 Z"/>
+                            </clipPath>
+
+                            <!-- ClipPath para corazón derecho -->
+                            <clipPath id="rightHeartClip">
+                                <path d="M 225,160 C 225,160 164,120 164,74 C 164,50 182,34 202,34 C 214,34 222,41 225,50 C 228,41 236,34 248,34 C 268,34 286,50 286,74 C 286,120 225,160 225,160 Z"/>
+                            </clipPath>
+                        </defs>
+
+                        <!-- Argolla superior del relicario -->
+                        <rect x="76" y="0" width="16" height="22" rx="4" fill="url(#silverMetal)" stroke="#6b7280" stroke-width="1.5"/>
+                        <circle cx="84" cy="18" r="5" fill="none" stroke="#9ca3af" stroke-width="2.5"/>
+
+                        <!-- Marco Corazón Izquierdo -->
+                        <g transform="rotate(-6 85 90)">
+                            <path d="M 85,162 C 85,162 14,118 14,66 C 14,36 36,16 60,16 C 73,16 81,24 85,33 C 89,24 97,16 110,16 C 134,16 156,36 156,66 C 156,118 85,162 85,162 Z" 
+                                  fill="url(#silverMetal)" stroke="#6b7280" stroke-width="2"/>
+                            <path d="M 85,154 C 85,154 22,113 22,66 C 22,40 41,24 61,24 C 73,24 81,31 85,40 C 89,31 97,24 109,24 C 129,24 148,40 148,66 C 148,113 85,154 85,154 Z" 
+                                  fill="url(#silverInner)"/>
+                            
+                            <!-- ===================================================================== -->
+                            <!-- 📸 IMAGEN 1 (RELICARIO IZQUIERDO): PEGA AQUÍ EL LINK DE TU FOTO       -->
+                            <!-- Reemplaza el valor de href="..." con el enlace directo de tu imagen   -->
+                            <!-- ===================================================================== -->
+                            <image 
+                                href="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=400&q=80" 
+                                x="20" y="22" width="130" height="135" 
+                                preserveAspectRatio="xMidYMid slice" 
+                                clip-path="url(#leftHeartClip)"
+                            />
+                            <!-- Brillo de cristal sobre el corazón izquierdo -->
+                            <path d="M 38,52 Q 52,32 72,42" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="3" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Bisagra central metálica -->
+                        <rect x="150" y="64" width="10" height="18" rx="3" fill="url(#silverMetal)" stroke="#4b5563" stroke-width="1.2"/>
+                        <rect x="150" y="96" width="10" height="18" rx="3" fill="url(#silverMetal)" stroke="#4b5563" stroke-width="1.2"/>
+
+                        <!-- Marco Corazón Derecho -->
+                        <g transform="rotate(6 225 98)">
+                            <path d="M 225,170 C 225,170 154,126 154,74 C 154,44 176,24 200,24 C 213,24 221,32 225,41 C 229,32 237,24 250,24 C 274,24 296,44 296,74 C 296,126 225,170 225,170 Z" 
+                                  fill="url(#silverMetal)" stroke="#6b7280" stroke-width="2"/>
+                            <path d="M 225,162 C 225,162 162,121 162,74 C 162,48 181,32 201,32 C 213,32 221,39 225,48 C 229,39 237,32 249,32 C 269,32 288,48 288,74 C 288,121 225,162 225,162 Z" 
+                                  fill="url(#silverInner)"/>
+
+                            <!-- ===================================================================== -->
+                            <!-- 📸 IMAGEN 2 (RELICARIO DERECHO): PEGA AQUÍ EL LINK DE TU FOTO         -->
+                            <!-- Reemplaza el valor de href="..." con el enlace directo de tu imagen   -->
+                            <!-- ===================================================================== -->
+                            <image 
+                                href="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=400&q=80" 
+                                x="160" y="30" width="130" height="135" 
+                                preserveAspectRatio="xMidYMid slice" 
+                                clip-path="url(#rightHeartClip)"
+                            />
+                            <!-- Brillo de cristal sobre el corazón derecho -->
+                            <path d="M 178,60 Q 192,40 212,50" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="3" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Tipografía Editorial: "12 Razones por las que Te Amo" -->
+            <div class="w-full px-2 -mt-6 sm:-mt-8 relative z-20 pointer-events-none">
+                <div class="flex items-baseline flex-wrap">
+                    <!-- Número 12 blanco con serifa elegante -->
+                    <span class="font-editorial italic font-bold text-white text-[66px] sm:text-[78px] leading-none tracking-tighter drop-shadow-[0_4px_6px_rgba(0,0,0,0.45)] mr-2">
+                        12
+                    </span>
+                    <!-- Palabra "Razones" en dorado cursiva editorial -->
+                    <span class="gold-text font-editorial italic font-semibold text-[42px] sm:text-[50px] leading-none">
+                        Razones
+                    </span>
+                </div>
+
+                <!-- Subtítulo "por las que" + Óvalo dorado "S ♥ F" -->
+                <div class="flex items-center justify-end gap-2 -mt-2 pr-1">
+                    <span class="gold-text font-editorial italic text-lg sm:text-xl tracking-wide">
+                        por las que
+                    </span>
+                    <div class="gold-border rounded-full px-3 py-0.5 bg-[#7c0a15]/70 flex items-center gap-1">
+                        <span class="gold-text font-editorial text-xs sm:text-sm font-bold">S</span>
+                        <span class="text-white text-[10px]">♥</span>
+                        <span class="gold-text font-editorial text-xs sm:text-sm font-bold">F</span>
+                    </div>
+                </div>
+
+                <!-- Palabra gigante "Te Amo" en caligrafía dorada con destellos -->
+                <div class="relative text-center -mt-3 sm:-mt-4">
+                    <!-- Destello izquierdo -->
+                    <svg class="sparkle w-4 h-4 text-[#f9e29c] absolute left-3 top-2" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+                    </svg>
+                    <!-- Destello central -->
+                    <svg class="sparkle-delay w-5 h-5 text-[#f9e29c] absolute left-[46%] -top-2" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+                    </svg>
+                    <!-- Estrella múltiple derecha -->
+                    <svg class="sparkle w-7 h-7 text-[#f9e29c] absolute right-2 top-3" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0L13.8 8.8L22 5L15.8 11.2L24 14L15.2 14.8L19 23L12.8 16.5L10 24L9.8 15.2L1 18L8 12.2L0 9L8.8 9.2L6 1L11.5 8L12 0Z"/>
+                    </svg>
+
+                    <h1 class="gold-text font-script text-[68px] sm:text-[82px] leading-[1.05] pr-4">
+                        Te Amo
+                    </h1>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ranura metálica de donde sale el recibo -->
+        <div class="w-full max-w-[430px] printer-slot-casing py-3.5 px-5 flex flex-col items-center">
+            <div class="w-full h-3.5 printer-slot-hole"></div>
+        </div>
+
+        <!-- Instrucción interactiva flotante -->
+        <div id="drag-instruction" role="button" tabindex="0" aria-label="Jalar para descubrir la siguiente razón" class="z-30 cursor-pointer -mt-1 mb-1 bg-[#4a040a]/85 border border-[#f9e29c]/40 text-[#f9e29c] text-[11px] px-3.5 py-1 rounded-full shadow-lg flex items-center gap-1.5 backdrop-blur-xs transition-opacity duration-300">
+            <span class="drag-hint-arrow">↓</span>
+            <span>Jala el rollo hacia abajo: cada tirón descubre una razón</span>
+            <span class="drag-hint-arrow">↓</span>
+        </div>
+
+        <!-- Ventana del Recibo Deslizable -->
+        <div class="receipt-viewport" id="receipt-viewport">
+            
+            <!-- Papel del Recibo Interactivo -->
+            <article id="receipt-paper" class="receipt-paper pt-4 px-4 sm:px-5 font-mono-receipt" tabindex="0" role="region" aria-label="Rollo continuo de recibos de amor">
+                
+                <!-- Código de barras superior -->
+                <div class="text-center mb-3">
+                    <div class="barcode"></div>
+                    <p class="text-[9px] tracking-[0.22em] mt-1 font-bold opacity-85">RECEIPTIFY &nbsp; AIREK_DESIGN.COM</p>
+                </div>
+
+                <!-- Separador de bolitas -->
+                <div class="relative my-3 flex items-center">
+                    <div class="dotted-beads">
+                        <span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+
+                <!-- Título del Recibo -->
+                <div class="text-center mt-4 mb-3">
+                    <h2 class="font-sans font-black text-xl sm:text-2xl tracking-wider text-[#8a0e1d]">
+                        RECIBO DE AMOR
+                    </h2>
+                    <p class="text-xs sm:text-sm font-bold tracking-widest mt-0.5">
+                        N.º 01 &nbsp; al &nbsp; 12
+                    </p>
+                </div>
+
+                <!-- Datos de emisión -->
+                <div class="text-[11px] sm:text-xs leading-relaxed uppercase tracking-wide mb-4 border-b border-dashed border-[#8a0e1d]/30 pb-3">
+                    <p>FECHA DE EMISIÓN: <strong>15/06/2025</strong></p>
+                    <p>RECOLECTADO PARA: <strong>SHAIRA</strong></p>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- BLOQUE COLLAGE SUPERIOR (Exacto a la imagen de referencia) -->
+                <!-- ========================================================= -->
+                <div class="relative my-5 min-h-[265px] sm:min-h-[285px]">
+                    
+                    <!-- Etiqueta roja "Eres mi lugar favorito" -->
+                    <div class="inline-block bg-[#9b111e] text-[#ffdbe6] px-2.5 py-0.5 text-[11px] font-editorial italic shadow-sm mb-1 transform -rotate-2">
+                        Eres mi lugar
+                    </div>
+                    <div class="block ml-12 -mt-1 mb-1">
+                        <span class="bg-[#9b111e] text-[#ffdbe6] px-2.5 py-0.5 text-[11px] font-editorial italic shadow-sm inline-block transform -rotate-1">
+                            favorito
+                        </span>
+                    </div>
+
+                    <!-- GIF 1 (Gatitos besándose) decorando la esquina superior del collage -->
+                    <div class="w-24 rounded-lg overflow-hidden border-2 border-[#fff8fa] shadow-md mb-2 transform -rotate-2 pointer-events-none">
+                        <div style="width:100%;height:0;padding-bottom:56%;position:relative;">
+                            <iframe src="https://giphy.com/embed/W1hd3uXRIbddu" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe>
+                        </div>
+                    </div>
+
+                    <!-- Foto 1 del Recibo (Polaroid izquierda inclinada) -->
+                    <div class="polaroid-frame w-[47%] relative z-10 transform -rotate-3">
+                        <div class="aspect-square w-full overflow-hidden bg-gray-200">
+                            <!-- ===================================================================== -->
+                            <!-- 📸 IMAGEN 3 (POLAROID IZQUIERDA): PEGA AQUÍ EL LINK DE TU FOTO        -->
+                            <!-- ===================================================================== -->
+                            <img 
+                                src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=400&q=80" 
+                                alt="Recuerdo 1"
+                                class="w-full h-full object-cover"
+                                onerror="this.src='https://placehold.co/300x300/ffdbe6/8a0e1d?text=Foto+1'"
+                            >
+                        </div>
+                        <!-- Corazoncito amarillo en la esquina de la polaroid -->
+                        <span class="absolute -right-2 bottom-5 text-[#f59e0b] text-base drop-shadow">♥</span>
+                    </div>
+
+                    <!-- Foto 2 del Recibo (Marco rojo derecha inclinada) -->
+                    <div class="red-frame w-[49%] absolute right-0 top-3 z-10 transform rotate-3">
+                        <div class="aspect-[4/3] w-full overflow-hidden bg-gray-300">
+                            <!-- ===================================================================== -->
+                            <!-- 📸 IMAGEN 4 (MARCO ROJO DERECHA): PEGA AQUÍ EL LINK DE TU FOTO        -->
+                            <!-- ===================================================================== -->
+                            <img 
+                                src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=400&q=80" 
+                                alt="Recuerdo 2"
+                                class="w-full h-full object-cover"
+                                onerror="this.src='https://placehold.co/300x225/9b111e/ffdbe6?text=Foto+2'"
+                            >
+                        </div>
+                        <!-- Rayito decorativo -->
+                        <svg class="w-5 h-5 text-[#f59e0b] absolute -right-2 -top-2 transform rotate-12" viewBox="0 0 24 24" fill="currentColor" stroke="#8a0e1d" stroke-width="1.5">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                        </svg>
+                    </div>
+
+                    <!-- Corazón de caramelo rosa "F" a la derecha -->
+                    <div class="candy-heart absolute -right-5 -top-8 z-30 w-16 h-16 transform rotate-12">
+                        <svg viewBox="0 0 100 100" class="w-full h-full">
+                            <path d="M50 88 C50 88 10 62 10 34 C10 18 22 8 36 8 C44 8 48 13 50 18 C52 13 56 8 64 8 C78 8 90 18 90 34 C90 62 50 88 50 88 Z" fill="#f7b2c4" stroke="#e08da3" stroke-width="3"/>
+                            <path d="M50 80 C50 80 17 57 17 34 C17 22 26 15 36 15 C43 15 47 19 50 24 C53 19 57 15 64 15 C74 15 83 22 83 34 C83 57 50 80 50 80 Z" fill="none" stroke="#d97b93" stroke-width="1.5"/>
+                            <text x="50" y="53" text-anchor="middle" fill="#c9657e" font-family="Playfair Display, serif" font-size="28" font-weight="bold">F</text>
+                        </svg>
+                    </div>
+
+                    <!-- Corazón de caramelo rosa "S" a la izquierda -->
+                    <div class="candy-heart absolute -left-6 bottom-2 z-30 w-16 h-16 transform -rotate-12">
+                        <svg viewBox="0 0 100 100" class="w-full h-full">
+                            <path d="M50 88 C50 88 10 62 10 34 C10 18 22 8 36 8 C44 8 48 13 50 18 C52 13 56 8 64 8 C78 8 90 18 90 34 C90 62 50 88 50 88 Z" fill="#f7b2c4" stroke="#e08da3" stroke-width="3"/>
+                            <path d="M50 80 C50 80 17 57 17 34 C17 22 26 15 36 15 C43 15 47 19 50 24 C53 19 57 15 64 15 C74 15 83 22 83 34 C83 57 50 80 50 80 Z" fill="none" stroke="#d97b93" stroke-width="1.5"/>
+                            <text x="50" y="53" text-anchor="middle" fill="#c9657e" font-family="Playfair Display, serif" font-size="28" font-weight="bold">S</text>
+                        </svg>
+                    </div>
+
+                    <!-- Dijecito corazón amarillo con la letra S -->
+                    <div class="absolute left-[22%] -bottom-2 z-30 w-14 h-16 transform -rotate-6">
+                        <svg viewBox="0 0 100 115" class="w-full h-full drop-shadow">
+                            <!-- Moño superior -->
+                            <path d="M50 22 C35 10 25 25 45 26 M50 22 C65 10 75 25 55 26" fill="none" stroke="#9b111e" stroke-width="3"/>
+                            <circle cx="50" cy="24" r="4" fill="#9b111e"/>
+                            <!-- Corazón dorado -->
+                            <path d="M50 102 C50 102 14 76 14 48 C14 33 25 24 38 24 C45 24 48 29 50 34 C52 29 55 24 62 24 C75 24 86 33 86 48 C86 76 50 102 50 102 Z" fill="#f5c85b" stroke="#9b111e" stroke-width="3"/>
+                            <text x="50" y="68" text-anchor="middle" fill="#9b111e" font-family="Great Vibes, cursive" font-size="30" font-weight="bold">S</text>
+                        </svg>
+                    </div>
+
+                    <!-- Foto 3 del Recibo (Marco estampilla amarillo abajo derecha) -->
+                    <div class="stamp-frame w-[54%] ml-auto -mt-4 relative z-20 transform -rotate-2">
+                        <div class="aspect-[4/3] w-full overflow-hidden bg-gray-200">
+                            <!-- ===================================================================== -->
+                            <!-- 📸 IMAGEN 5 (ESTAMPILLA AMARILLA ABAJO): PEGA AQUÍ EL LINK DE TU FOTO  -->
+                            <!-- ===================================================================== -->
+                            <img 
+                                src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=500&q=80" 
+                                alt="Caminando juntos"
+                                class="w-full h-full object-cover"
+                                onerror="this.src='https://placehold.co/320x240/f3c65f/8a0e1d?text=Foto+3'"
+                            >
+                        </div>
+                        <!-- Florecita roja en esquina -->
+                        <span class="absolute bottom-1 right-1 text-[#b91c1c] text-sm">✿</span>
+                    </div>
+                </div>
+
+                <!-- Pie del recibo portada -->
+                <div class="mt-4 pt-3 border-t border-dotted border-[#8a0e1d]/60 text-[10px] leading-relaxed">
+                    <p class="tracking-tight">ESTE RECIBO NO TIENE VENCIMIENTO. VÁLIDO PARA SIEMPRE.</p>
+                    <p class="font-bold mt-0.5">ATENTAMENTE: TU PERSONA FAVORITA</p>
+                </div>
+
+                <!-- Código de barras inferior de la portada -->
+                <div class="text-center mt-4">
+                    <div class="barcode"></div>
+                    <p class="text-[9px] tracking-[0.22em] mt-1 font-bold opacity-85">RECEIPTIFY &nbsp; AIREK_DESIGN.COM</p>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- CONTENEDOR DE LOS 12 RECIBOS INDEPENDIENTES PEGADOS       -->
+                <!-- (Cada uno con su propio N.º 01 de 12, Razón, Total y      -->
+                <!--  código de barras idéntico a la segunda imagen)           -->
+                <!-- ========================================================= -->
+                <div id="individual-receipts-container">
+                    <!-- Se generan automáticamente los 12 tickets individuales desde JS -->
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- BLOQUE COLLAGE EXTRA INFERIOR (Para más fotos tuyas)      -->
+                <!-- ========================================================= -->
+                <div class="receipt-perforation"></div>
+                <div class="pt-2 pb-2">
+                    <p class="text-center font-editorial italic text-sm text-[#8a0e1d] mb-3">
+                        ~ Nuestros recuerdos favoritos ~
+                    </p>
+                    <div class="grid grid-cols-2 gap-3 items-center px-1">
+                        <!-- Foto 6 del Recibo -->
+                        <div class="polaroid-frame transform -rotate-2">
+                            <div class="aspect-square overflow-hidden">
+                                <!-- ===================================================================== -->
+                                <!-- 📸 IMAGEN 6 (RECUERDO EXTRA 1): PEGA AQUÍ EL LINK DE TU FOTO          -->
+                                <!-- ===================================================================== -->
+                                <img 
+                                    src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=400&q=80" 
+                                    alt="Recuerdo especial 1"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.src='https://placehold.co/300x300/ffdbe6/8a0e1d?text=Recuerdo+1'"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Foto 7 del Recibo -->
+                        <div class="red-frame transform rotate-3">
+                            <div class="aspect-square overflow-hidden">
+                                <!-- ===================================================================== -->
+                                <!-- 📸 IMAGEN 7 (RECUERDO EXTRA 2): PEGA AQUÍ EL LINK DE TU FOTO          -->
+                                <!-- ===================================================================== -->
+                                <img 
+                                    src="https://images.unsplash.com/photo-1494774157365-9e04c6720e47?auto=format&fit=crop&w=400&q=80" 
+                                    alt="Recuerdo especial 2"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.src='https://placehold.co/300x300/9b111e/ffdbe6?text=Recuerdo+2'"
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-5">
+                        <div class="barcode"></div>
+                        <p class="text-[9px] tracking-[0.22em] mt-1 font-bold opacity-85">RECEIPTIFY &nbsp; AIREK_DESIGN.COM</p>
+                    </div>
+
+                    <!-- GIF 3 (Navideño Santa / Paws) al cierre del recibo por el Día 11 de Adviento -->
+                    <div class="mt-5 mx-auto w-36 rounded-xl overflow-hidden border-2 border-[#9b111e] shadow-md pointer-events-none">
+                        <div style="width:100%;height:0;padding-bottom:178%;position:relative;">
+                            <iframe src="https://giphy.com/embed/KyXefl39CoZWWj21w1" width="100%" height="100%" style="position:absolute" frameBorder="0" class="giphy-embed" allowFullScreen></iframe>
+                        </div>
+                    </div>
+                    <p class="text-center font-editorial italic text-xs text-[#8a0e1d] mt-2">
+                        🎄 Feliz Día 11 de Adviento, mi amor ❤️
+                    </p>
+                </div>
+
+            </article>
+        </div>
+
+    </main>
+
+    <script>
+      const snowContainer = document.getElementById('snow-container');
+      const snowChars = ['❄','❅','❆','•','✨'];
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        for (let i = 0; i < 24; i++) {
+          const flake = document.createElement('span');
+          flake.className = 'snowflake';
+          flake.textContent = snowChars[i % snowChars.length];
+          flake.style.left = (Math.random() * 100) + '%';
+          flake.style.fontSize = (Math.random() * 8 + 9) + 'px';
+          flake.style.animationDuration = (Math.random() * 7 + 7) + 's';
+          flake.style.animationDelay = (Math.random() * 5) + 's';
+          snowContainer.appendChild(flake);
+        }
+      }
+      document.addEventListener('visibilitychange', () => document.body.classList.toggle('page-hidden', document.hidden));
+
+      const musicGate = document.getElementById('music-gate-overlay');
+      const bgMusic = document.getElementById('bg-music');
+      const btnPlayUnlock = document.getElementById('btn-play-unlock');
+      const floatingMusicToggle = document.getElementById('floating-music-toggle');
+      const musicStatusText = document.getElementById('music-status-text');
+      const dragInstruction = document.getElementById('drag-instruction');
+      const dragStatusText = document.getElementById('drag-status-text');
+      const receiptViewport = document.getElementById('receipt-viewport');
+      const receiptPaper = document.getElementById('receipt-paper');
+      const receiptsContainer = document.getElementById('individual-receipts-container');
+      const searchInput = document.getElementById('search-input');
+      const searchBtn = document.getElementById('search-btn');
+
+      let isUnlocked = false;
+      function unlockExperience() {
+        if (isUnlocked) return;
+        isUnlocked = true;
+        musicGate.style.opacity = '0';
+        musicGate.style.pointerEvents = 'none';
+        window.setTimeout(() => { musicGate.style.display = 'none'; }, 500);
+        floatingMusicToggle.classList.remove('hidden');
+        floatingMusicToggle.classList.add('flex');
+      }
+      btnPlayUnlock.addEventListener('click', () => {
+        if (bgMusic.paused) bgMusic.play().catch(() => {});
+        unlockExperience();
+      });
+      bgMusic.addEventListener('play', () => { unlockExperience(); musicStatusText.textContent = 'Sonando'; });
+      bgMusic.addEventListener('pause', () => { musicStatusText.textContent = 'Pausada'; });
+      bgMusic.addEventListener('error', () => { musicStatusText.textContent = 'Audio no disponible'; });
+      floatingMusicToggle.addEventListener('click', () => {
+        if (bgMusic.paused || bgMusic.ended) bgMusic.play().catch(() => { musicStatusText.textContent = 'Audio no disponible'; });
+        else bgMusic.pause();
+      });
+
+      const loveReasons = [
+        { num: '01', shortNum: '01', title: 'Me aceptas tal y como soy', desc: 'Contigo puedo ser yo, sin tener que fingir ni cambiar para gustarte.' },
+        { num: '02', shortNum: '02', title: 'Tu forma de ser', desc: 'Tienes algo muy tuyo que hace que siempre quiera estar cerquita de ti.' },
+        { num: '03', shortNum: '03', title: 'Me entiendes y me conoces', desc: 'Muchas veces sabes cómo me siento incluso antes de que encuentre las palabras.' },
+        { num: '04', shortNum: '04', title: 'Eres única', desc: 'No hay nadie como tú, y eso es justo lo que más me encanta.' },
+        { num: '05', shortNum: '05', title: 'Me impulsas a ser mejor', desc: 'Me dan ganas de crecer y ser una mejor persona, también por ti.' },
+        { num: '06', shortNum: '06', title: 'Me haces sentir querido', desc: 'Con tus palabras y tus detalles me haces sentir muy especial para ti.' },
+        { num: '07', shortNum: '07', title: 'Contigo lo simple es especial', desc: 'Hasta un ratito juntos o una charla cualquiera se vuelve un recuerdo bonito.' },
+        { num: '08', shortNum: '08', title: 'Te preocupas por mí', desc: 'Me gusta que estés pendiente de cómo estoy y que quieras verme bien.' },
+        { num: '09', shortNum: '09', title: 'Eres tan tierna y linda', desc: 'Tu ternura me derrite y tu forma de tratarme me hace quererte más.' },
+        { num: '10', shortNum: '10', title: 'Haces mis días felices', desc: 'A veces basta con saber de ti para que mi día se sienta mucho mejor.' },
+        { num: '11', shortNum: '11', title: 'Te acuerdas de lo que te cuento', desc: 'Me encanta que guardes hasta esas cositas que digo como si nada.' },
+        { num: '12', shortNum: '12', title: 'Cada día me enamoras más', desc: 'Y sigo encontrando razones nuevas para elegirte, hoy y todos los días.' }
+      ];
+
+      receiptsContainer.innerHTML = '';
+      loveReasons.forEach((reason, index) => {
+        const number = reason.num;
+        const last = index === loveReasons.length - 1;
+        const step = document.createElement('section');
+        step.className = 'receipt-step';
+        step.id = 'receipt-item-' + reason.shortNum;
+        step.setAttribute('data-ticket', String(index + 1));
+        step.innerHTML =
+          '<div class="receipt-perforation" aria-hidden="true"></div>' +
+          '<div class="px-2 pt-1 pb-3 text-center">' +
+            '<p class="text-[10px] font-bold tracking-[0.2em] opacity-80">RAZÓN ' + number + ' DE 12</p>' +
+            '<h2 class="font-editorial text-xl sm:text-2xl font-bold mt-2 text-[#8a0e1d]">' + reason.title + '</h2>' +
+            '<p class="text-xs sm:text-sm leading-relaxed mt-2 px-1">' + reason.desc + '</p>' +
+            '<div class="barcode mt-3"></div>' +
+            '<p class="text-[9px] tracking-[0.22em] mt-1 font-bold opacity-85">RECEIPTIFY &nbsp; DÍA ' + number + '</p>' +
+          '</div>' +
+          (last ? '' : '<div class="receipt-perforation" aria-hidden="true"></div>');
+        receiptsContainer.appendChild(step);
+      });
+
+      const steps = Array.from(receiptsContainer.querySelectorAll('.receipt-step'));
+      const PULL_THRESHOLD = 52;
+      let revealedTickets = 0;
+      let coverHeight = 0;
+      let stepHeights = [];
+      let stepOffsets = [];
+      let currentHeight = 0;
+      let activePointer = null;
+      let dragStartY = 0;
+      let dragStartHeight = 0;
+      let dragMoved = false;
+
+      function measureReceipt() {
+        const paperTop = receiptPaper.getBoundingClientRect().top;
+        coverHeight = Math.ceil(receiptsContainer.getBoundingClientRect().top - paperTop) + 18;
+        stepOffsets = steps.map(step => Math.max(0, Math.ceil(step.getBoundingClientRect().top - paperTop)));
+        stepHeights = steps.map((step, index) => Math.ceil(step.getBoundingClientRect().bottom - paperTop) - stepOffsets[index] + 36);
+        if (revealedTickets === 0) {
+          currentHeight = coverHeight;
+          receiptPaper.style.transform = 'translate3d(0, 0, 0)';
+        } else {
+          currentHeight = stepHeights[revealedTickets - 1];
+          receiptPaper.style.transform = 'translate3d(0, ' + -(stepOffsets[revealedTickets - 1] - 18) + 'px, 0)';
+        }
+        receiptViewport.style.height = currentHeight + 'px';
+        updateDragStatus();
+      }
+      function focusTicket(index) {
+        const y = index < 0 ? 0 : -(stepOffsets[index] - 18);
+        receiptPaper.style.transform = 'translate3d(0, ' + y + 'px, 0)';
+        currentHeight = index < 0 ? coverHeight : stepHeights[index];
+        receiptViewport.style.height = currentHeight + 'px';
+      }
+      function updateDragStatus() {
+        if (revealedTickets >= loveReasons.length) {
+          dragStatusText.textContent = '✨ ¡Las 12 razones descubiertas! ✨';
+          dragInstruction.setAttribute('aria-label', 'Las doce razones ya fueron descubiertas');
+          receiptPaper.classList.add('receipt-complete');
+          return;
+        }
+        dragStatusText.textContent = 'Jala para descubrir (' + revealedTickets + ' / 12)';
+        dragInstruction.setAttribute('aria-label', 'Jala para descubrir la razón ' + loveReasons[revealedTickets].num);
+        receiptPaper.classList.remove('receipt-complete');
+      }
+      function revealOne() {
+        if (revealedTickets >= loveReasons.length) return;
+        const firstReveal = revealedTickets === 0;
+        const step = steps[revealedTickets];
+        step.classList.remove('is-printing');
+        void step.offsetWidth;
+        step.classList.add('is-printing');
+        revealedTickets += 1;
+        receiptViewport.style.transition = 'height .72s cubic-bezier(.22,1,.36,1)';
+        focusTicket(revealedTickets - 1);
+        updateDragStatus();
+        if (firstReveal) receiptViewport.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        window.setTimeout(() => step.classList.remove('is-printing'), 720);
+      }
+      function retractOne() {
+        if (revealedTickets <= 0) return;
+        steps[revealedTickets - 1].classList.remove('is-printing');
+        revealedTickets -= 1;
+        receiptViewport.style.transition = 'height .52s cubic-bezier(.22,1,.36,1)';
+        focusTicket(revealedTickets - 1);
+        updateDragStatus();
+      }
+      function beginPull(event) {
+        if (revealedTickets >= loveReasons.length || event.button > 0) return;
+        activePointer = event.pointerId;
+        dragStartY = event.clientY;
+        dragStartHeight = currentHeight;
+        dragMoved = false;
+        receiptViewport.style.transition = 'none';
+        receiptPaper.setPointerCapture(event.pointerId);
+        event.preventDefault();
+      }
+      function movePull(event) {
+        if (activePointer !== event.pointerId) return;
+        const delta = event.clientY - dragStartY;
+        if (Math.abs(delta) > 5) dragMoved = true;
+        if (delta > 0 && revealedTickets < loveReasons.length) {
+          const nextHeight = stepHeights[revealedTickets];
+          receiptViewport.style.height = Math.min(nextHeight, dragStartHeight + delta * 1.25) + 'px';
+        } else if (delta < 0 && revealedTickets > 0) {
+          const previousHeight = revealedTickets === 1 ? coverHeight : stepHeights[revealedTickets - 2];
+          receiptViewport.style.height = Math.max(previousHeight, dragStartHeight + delta * 1.25) + 'px';
+        }
+      }
+      function endPull(event, cancelled) {
+        if (activePointer !== event.pointerId) return;
+        const delta = event.clientY - dragStartY;
+        if (receiptPaper.hasPointerCapture(event.pointerId)) receiptPaper.releasePointerCapture(event.pointerId);
+        activePointer = null;
+        receiptViewport.style.transition = '';
+        if (!cancelled && delta >= PULL_THRESHOLD && revealedTickets < loveReasons.length) revealOne();
+        else if (!cancelled && delta <= -PULL_THRESHOLD && revealedTickets > 0) retractOne();
+        else {
+          currentHeight = revealedTickets === 0 ? coverHeight : stepHeights[revealedTickets - 1];
+          receiptViewport.style.height = currentHeight + 'px';
+        }
+      }
+
+      receiptPaper.addEventListener('pointerdown', beginPull);
+      receiptPaper.addEventListener('pointermove', movePull);
+      receiptPaper.addEventListener('pointerup', event => endPull(event, false));
+      receiptPaper.addEventListener('pointercancel', event => endPull(event, true));
+      dragInstruction.addEventListener('click', revealOne);
+      dragInstruction.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); revealOne(); }
+      });
+      receiptPaper.addEventListener('keydown', event => {
+        if (event.key === 'ArrowDown') { event.preventDefault(); revealOne(); }
+        if (event.key === 'ArrowUp') { event.preventDefault(); retractOne(); }
+      });
+
+      function handleSearch() {
+        const query = searchInput.value.trim().toLowerCase();
+        if (!query) return;
+        const found = loveReasons.find(reason => reason.num.includes(query) || reason.shortNum === query || reason.title.toLowerCase().includes(query) || reason.desc.toLowerCase().includes(query));
+        if (!found) { dragStatusText.textContent = 'No encontré esa razón. Prueba “risa” o “mirada”.'; return; }
+        const targetIndex = Number(found.shortNum) - 1;
+        function revealUntilTarget() {
+          if (revealedTickets > targetIndex) {
+            receiptPaper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            steps[targetIndex].scrollIntoView({ behavior: 'smooth', block: 'center' });
+          } else if (revealedTickets <= targetIndex) {
+            revealOne();
+            if (revealedTickets <= targetIndex) window.setTimeout(revealUntilTarget, 420);
+            else window.setTimeout(() => steps[targetIndex].scrollIntoView({ behavior: 'smooth', block: 'center' }), 450);
+          }
+        }
+        revealUntilTarget();
+      }
+      searchBtn.addEventListener('click', handleSearch);
+      searchInput.addEventListener('keydown', event => { if (event.key === 'Enter') handleSearch(); });
+
+      window.addEventListener('load', measureReceipt);
+      window.addEventListener('resize', measureReceipt);
+      window.setTimeout(measureReceipt, 180);
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
